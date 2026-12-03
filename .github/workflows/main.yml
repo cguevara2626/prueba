@@ -1,0 +1,52 @@
+name: 'build-windows'
+
+on:
+  # Permite ejecutar el flujo de trabajo manualmente desde la pestaña "Actions"
+  workflow_dispatch:
+
+# Permisos necesarios para que la acción pueda crear una Release en tu repositorio
+permissions:
+  contents: write
+
+jobs:
+  build-tauri:
+    # Le indica a GitHub que use una máquina virtual con Windows
+    runs-on: windows-latest
+
+    steps:
+      # 1. Descarga el código de tu repositorio
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Instala Node.js (necesario para el frontend)
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+
+      # 3. Instala Rust (en Windows usará automáticamente el toolchain MSVC correcto)
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      # 4. Cachea las dependencias de Rust para acelerar futuras compilaciones
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+
+      # 5. Instala las dependencias del frontend (npm install)
+      - name: Install frontend dependencies
+        run: npm install
+
+      # 6. Compila la app con Tauri y crea una Release con el instalador
+      - name: Build Tauri app
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          # Esto crea una Release llamada "App v0.1.0" con el instalador adjunto
+          tagName: app-v__VERSION__
+          releaseName: 'App v__VERSION__'
+          releaseBody: 'Descarga el instalador desde los assets.'
+          releaseDraft: true
+          prerelease: false
