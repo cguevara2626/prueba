@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bicicleta Financiera (Simulador)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>🚲 Simulador de Bicicleta Financiera</h1>
+    <p class="subtitle">Calcula la rentabilidad del arbitraje VES → USD → USDT → VES</p>
+
+    <form id="bicicleta-form">
+      <label>
+        Monto a invertir (VES):
+        <input type="number" id="monto-ves" step="0.01" required placeholder="Ej: 10000" />
+      </label>
+
+      <label>
+        Tasa BCV (VES/USD):
+        <input type="number" id="tasa-bcv" step="0.01" required placeholder="Ej: 36.50" />
+      </label>
+
+      <label>
+        Tasa P2P (VES/USDT):
+        <input type="number" id="tasa-p2p" step="0.01" required placeholder="Ej: 40.00" />
+      </label>
+
+      <label>
+        Spread al comprar USDT (1.0 = sin spread):
+        <input type="number" id="spread-usdt" step="0.01" value="1.00" required placeholder="Ej: 1.05" />
+      </label>
+
+      <button type="submit">Calcular Rentabilidad</button>
+    </form>
+
+    <pre id="resultado" class="resultado"></pre>
+  </main>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
